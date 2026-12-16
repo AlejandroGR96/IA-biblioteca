@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca Calma & Letras | Medellín</title>
+
+    <!-- Bootstrap 5 CSS & Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+        <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- ===================================================================== -->
+    <!-- NAVBAR SUPERIOR                                                       -->
+    <!-- ===================================================================== -->
+    <nav class="navbar navbar-expand-lg navbar-calma sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="#inicio"
+                onclick="showCatalogView()">
+                <span class="d-inline-flex align-items-center justify-content-center rounded-circle"
+                    style="width: 38px; height: 38px; background-color: var(--pastel-latte); color: var(--coffee-dark);">
+                    <i class="bi bi-book-half fs-5"></i>
+                </span>
+                <span class="navbar-brand-text">Biblioteca Calma &amp; Letras</span>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarCalmaContent" aria-controls="navbarCalmaContent" aria-expanded="false"
+                aria-label="Alternar navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarCalmaContent">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-2 mt-3 mt-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-calma" href="#catalogo" onclick="showCatalogView()">Catálogo</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-calma" href="#cafe-lectura" onclick="showCatalogView()">Café y
+                            Lectura</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link nav-link-calma" href="#contacto">Contacto</a>
+                    </li>
+
+                    <!-- Desplegable de Géneros -->
+                    <li class="nav-item dropdown">
+                        <button class="btn btn-genre-dropdown dropdown-toggle d-flex align-items-center gap-2"
+                            type="button" id="navbarGenreDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="bi bi-bookmarks"></i>
+                            <span id="navbarSelectedGenreText">Géneros: Todos</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end dropdown-menu-calma"
+                            aria-labelledby="navbarGenreDropdown">
+                            <li><button class="dropdown-item active" type="button"
+                                    onclick="selectGenreFilter('Todos', this)">Todos los géneros (32)</button></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><button class="dropdown-item" type="button"
+                                    onclick="selectGenreFilter('Infantil', this)">🧸 Infantil</button></li>
+                            <li><button class="dropdown-item" type="button"
+                                    onclick="selectGenreFilter('Cultura', this)">🏛️ Cultura</button></li>
+                            <li><button class="dropdown-item" type="button"
+                                    onclick="selectGenreFilter('Política', this)">⚖️ Política</button></li>
+                            <li><button class="dropdown-item" type="button"
+                                    onclick="selectGenreFilter('Místico', this)">✨ Místico</button></li>
+                            <li><button class="dropdown-item" type="button"
+                                    onclick="selectGenreFilter('Religión', this)">🕊️ Religión</button></li>
+                            <li><button class="dropdown-item" type="button"
+                                    onclick="selectGenreFilter('Ciencia', this)">🔭 Ciencia</button></li>
+                            <li><button class="dropdown-item" type="button"
+                                    onclick="selectGenreFilter('Ficción', this)">📖 Ficción</button></li>
+                        </ul>
+                    </li>
+
+                    <!-- Botones de Login y Registrarse (Estado invitado) -->
+                    <li class="nav-item d-flex align-items-center gap-2 ms-lg-2" id="navGuestButtons">
+                        <button type="button" class="btn btn-outline-coffee btn-sm px-3 py-2"
+                            onclick="openAuthModal('login')">
+                            <i class="bi bi-person me-1"></i>Login
+                        </button>
+                        <button type="button" class="btn btn-coffee btn-sm px-3 py-2"
+                            onclick="openAuthModal('register')">
+                            <i class="bi bi-person-plus me-1"></i>Registrarse
+                        </button>
+                    </li>
+
+                    <!-- Estado cuando el usuario inició sesión -->
+                    <li class="nav-item d-none align-items-center gap-2 ms-lg-2" id="navLoggedUserBox">
+                        <span class="badge rounded-pill px-3 py-2 d-inline-flex align-items-center gap-1"
+                            style="background-color: var(--pastel-sage); color: var(--coffee-dark); font-size: 0.85rem;">
+                            <i class="bi bi-person-check-fill"></i>
+                            <span id="navActiveUsername">lector_calma</span>
+                        </span>
+                        <button type="button" class="btn btn-outline-coffee btn-sm px-3 py-1" onclick="logoutUser()">
+                            Cerrar sesión
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 1: CATÁLOGO PRINCIPAL Y SECCIONES DE LA BIBLIOTECA              -->
+    <!-- ===================================================================== -->
+    <main id="mainCatalogView">
+        <!-- Hero de bienvenida -->
+        <header id="inicio" class="hero-calma">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-7">
+                        <div class="hero-badge mb-3">
+                            <i class="bi bi-cup-hot"></i> Un refugio literario en Guayabal, Medellín
+                        </div>
+                        <h1 class="display-5 fw-bold mb-3">Donde cada página invita a bajar el ritmo y respirar calma.</h1>
+                        <p class="lead mb-4" style="color: var(--text-muted);">
+                            Explora nuestra colección curada de 32 obras seleccionadas en Infantil, Cultura, Política, Místico, Religión, Ciencia y Ficción. Adquiere tus libros en compra o préstamo y acompáñanos cada semana en nuestras tertulias con café.
+                        </p>
+                        <div class="d-flex flex-wrap gap-3">
+                            <a href="#catalogo" class="btn btn-coffee btn-lg px-4">
+                                <i class="bi bi-book me-2"></i>Explorar catálogo (32)
+                            </a>
+                            <a href="#cafe-lectura" class="btn btn-outline-coffee btn-lg px-4">
+                                <i class="bi bi-cup-hot me-2"></i>Café y Lectura
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="p-4 rounded-4" style="background-color: rgba(255,255,255,0.82); border: 1px solid var(--pastel-mocha);">
+                            <div class="d-flex align-items-center gap-3 mb-3">
+                                <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 50px; height: 50px; background-color: var(--pastel-peach); color: var(--coffee-dark);">
+                                    <i class="bi bi-stars fs-4"></i>
+                                </div>
+                                <div>
+                                    <h5 class="mb-0 fw-bold">¿No sabes qué leer hoy?</h5>
+                                    <small class="text-muted">Pregunta a Minerva, nuestra guía IA lateral</small>
+                                </div>
+                            </div>
+                            <p class="small mb-3" style="color: var(--text-muted);">
+                                Compara puntuaciones, descubre lecturas según tu estado de ánimo o filtra por género con un clic.
+                            </p>
+                            <button type="button" class="btn btn-outline-coffee w-100" onclick="toggleMinervaChat(true)">
+                                <i class="bi bi-chat-dots me-2"></i>Consultar a Minerva IA
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+      <!-- Sección del Catálogo de 32 Libros -->
+        <section id="catalogo" class="py-5">
+            <div class="container">
+                <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+                    <div>
+                        <span class="text-uppercase small fw-bold"
+                            style="color: var(--coffee-light); letter-spacing: 0.08em;">Colección Completa</span>
+                        <h2 class="fw-bold mb-1">Catálogo de Libros</h2>
+                        <p class="text-muted mb-0" id="catalogCounterText">Mostrando los 32 libros disponibles</p>
+                    </div>
+
+                    <!-- Buscador por título o autor -->
+                    <div class="w-100" style="max-width: 360px;">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0 rounded-start-pill"
+                                style="border-color: var(--pastel-mocha);">
+                                <i class="bi bi-search text-muted"></i>
+                            </span>
+                            <input type="text" id="bookSearchInput" class="form-control border-start-0 rounded-end-pill"
+                                style="border-color: var(--pastel-mocha);" placeholder="Buscar por título o autor..."
+                                oninput="applyCatalogFilters()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Botones rápidos de género -->
+                <div class="d-flex flex-wrap gap-2 mb-4" id="quickGenrePills">
+                    <button type="button" class="genre-pill active" data-genre="Todos"
+                        onclick="selectGenreFilter('Todos')">Todos (32)</button>
+                    <button type="button" class="genre-pill" data-genre="Infantil"
+                        onclick="selectGenreFilter('Infantil')">Infantil</button>
+                    <button type="button" class="genre-pill" data-genre="Cultura"
+                        onclick="selectGenreFilter('Cultura')">Cultura</button>
+                    <button type="button" class="genre-pill" data-genre="Política"
+                        onclick="selectGenreFilter('Política')">Política</button>
+                    <button type="button" class="genre-pill" data-genre="Místico"
+                        onclick="selectGenreFilter('Místico')">Místico</button>
+                    <button type="button" class="genre-pill" data-genre="Religión"
+                        onclick="selectGenreFilter('Religión')">Religión</button>
+                    <button type="button" class="genre-pill" data-genre="Ciencia"
+                        onclick="selectGenreFilter('Ciencia')">Ciencia</button>
+                    <button type="button" class="genre-pill" data-genre="Ficción"
+                        onclick="selectGenreFilter('Ficción')">Ficción</button>
+                </div>
+
+
+                <!-- Grid de tarjetas de libros -->
+                <div class="row g-4" id="booksGridContainer"></div>
+
+                <!-- Mensaje cuando no hay coincidencias -->
+                <div id="emptyCatalogAlert" class="text-center py-5 d-none">
+                    <i class="bi bi-journal-x fs-1 mb-2 d-block" style="color: var(--coffee-light);"></i>
+                    <h4 class="fw-bold">No encontramos libros con ese filtro</h4>
+                    <p class="text-muted">Intenta con otro término o restablece todos los géneros.</p>
+                    <button type="button" class="btn btn-coffee px-4" onclick="resetCatalogFilters()">Ver todos los libros</button>
+                </div>
+            </div>
+        </section>
+
+       <!-- Sección Café y Lectura -->
+        <section id="cafe-lectura" class="cafe-lectura-section">
+            <div class="container">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-6">
+                        <span class="badge rounded-pill px-3 py-2 mb-3"
+                            style="background-color: var(--pastel-peach); color: var(--coffee-dark); font-weight: 700;">
+                            <i class="bi bi-cup-hot-fill me-1"></i> Encuentro Semanal en Medellín
+                        </span>
+                        <h2 class="display-6 fw-bold text-white mb-3">Café y Lectura: Tertulia en Calma</h2>
+                        <p class="lead mb-4" style="color: rgba(253, 251, 247, 0.92);">
+                            Cada sábado por la tarde abrimos nuestra mesa de madera para conversar sin prisa sobre un
+                            libro elegido en comunidad, acompañados del aroma de café de origen antioqueño e infusiones
+                            herbales.
+                        </p>
+                        <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                            <li><i class="bi bi-check-circle-fill me-2" style="color: var(--pastel-mocha);"></i> Sábados
+                                de 4:00 p.m. a 6:30 p.m. en nuestra sala jardín.</li>
+                            <li><i class="bi bi-check-circle-fill me-2" style="color: var(--pastel-mocha);"></i> Incluye
+                                una bebida caliente artesanal (café filtrado, latte o aromática).</li>
+                            <li><i class="bi bi-check-circle-fill me-2" style="color: var(--pastel-mocha);"></i> Cupos
+                                limitados (15 lectores por sesión) para mantener la intimidad y calma.</li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-6">
+                        <div class="cafe-card-glass p-4 p-md-5">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                                <div>
+                                    <span class="small text-uppercase fw-bold"
+                                        style="color: var(--coffee-light);">Próxima sesión del club</span>
+                                    <h3 class="fw-bold mb-0">Círculo de Lectura y Café</h3>
+                                </div>
+                                <div class="text-end">
+                                    <span class="badge rounded-pill px-3 py-2 fs-6"
+                                        style="background-color: var(--pastel-sage); color: var(--coffee-dark);">
+                                        $10.000 COP
+                                    </span>
+                                    <div class="small text-muted mt-1">Entrada + bebida</div>
+                                </div>
+                            </div>
+
+                            <p class="text-muted mb-4">
+                                Reserva tu silla en nuestro grupo de lectura. No necesitas haber terminado el libro
+                                completo; basta con traer curiosidad y ganas de compartir una tarde tranquila.
+                            </p>
+
+                            <div class="p-3 rounded-3 mb-4" style="background-color: var(--bg-sand);">
+                                <div class="small fw-bold mb-1"><i class="bi bi-geo-alt-fill me-1"
+                                        style="color: var(--coffee-light);"></i>Lugar de encuentro:</div>
+                                <div class="small text-muted">Sede Biblioteca Calma &amp; Letras — Cl. 16 #55-129,
+                                    Guayabal, Medellín.</div>
+                            </div>
+
+                            <button type="button" class="btn btn-coffee btn-lg w-100" data-bs-toggle="modal"
+                                data-bs-target="#cafeBookingModal">
+                                <i class="bi bi-calendar-heart me-2"></i>Reservar cupo ($10.000 COP)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- VISTA 2: PÁGINA DE ADQUISICIÓN (COMPRAR / PRÉSTAMO + VALIDACIÓN)      -->
+    <!-- ===================================================================== -->
+    <section id="acquisitionPageView" class="py-5 d-none">
+        <div class="container">
+            <div class="mb-4">
+                <button type="button" class="btn btn-outline-coffee px-4" onclick="showCatalogView()">
+                    <i class="bi bi-arrow-left me-2"></i>Volver al catálogo
+                </button>
+            </div>
+
+            <div class="card border-0 rounded-4 shadow-sm p-4 p-md-5"
+                style="background-color: #FFFFFF; border: 1px solid var(--pastel-latte) !important;">
+                <div class="row g-4 g-lg-5 align-items-start">
+                    <!-- Columna Izquierda: Portada y datos básicos -->
+                    <div class="col-lg-4">
+                        <div id="acqCoverWrapper"></div>
+                        <div class="mt-3 p-3 rounded-3 text-center" style="background-color: var(--bg-sand);">
+                            <div class="small text-muted mb-1">Valoración de lectores</div>
+                            <div class="fw-bold fs-5" id="acqRatingDisplay" style="color: var(--coffee-dark);">★ 4.9 /
+                                5.0</div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Sinopsis, Comprar/Préstamo, Entrega y Login -->
+                    <div class="col-lg-8">
+                        <span class="badge rounded-pill px-3 py-2 mb-2" id="acqGenreBadge"
+                            style="background-color: var(--pastel-latte); color: var(--coffee-dark);">Género</span>
+                        <h1 class="fw-bold mb-1" id="acqBookTitle">Título del libro</h1>
+                        <p class="fs-5 text-muted mb-3" id="acqBookAuthor">Autor</p>
+
+                        <p class="mb-4" id="acqBookSynopsis" style="line-height: 1.7; color: var(--text-main);">Sinopsis
+                            completa...</p>
+
+                        <!-- Tarifas -->
+                        <div class="row g-3 mb-4">
+                            <div class="col-sm-6">
+                                <div class="p-3 rounded-3 h-100"
+                                    style="background-color: var(--bg-cream); border: 1px solid var(--pastel-mocha);">
+                                    <div class="small text-muted">Compra definitiva</div>
+                                    <div class="fs-4 fw-bold" id="acqPurchasePrice" style="color: var(--coffee-dark);">
+                                        $45.000 COP</div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="p-3 rounded-3 h-100"
+                                    style="background-color: var(--bg-cream); border: 1px solid var(--pastel-mocha);">
+                                    <div class="small text-muted">Préstamo bibliotecario (15 días)</div>
+                                    <div class="fs-4 fw-bold" id="acqLoanPrice" style="color: var(--coffee-light);">
+                                        $6.000 COP</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- PASO 1: Botones Comprar o Préstamo -->
+                        <div class="mb-4">
+                            <h5 class="fw-bold mb-3">1. ¿Cómo deseas adquirir este ejemplar?</h5>
+                            <div class="d-flex flex-wrap gap-3">
+                                <button type="button" id="btnChooseComprar"
+                                    class="btn btn-outline-coffee btn-lg px-4 flex-grow-1 flex-sm-grow-0"
+                                    onclick="chooseAcquisitionMode('Comprar')">
+                                    <i class="bi bi-bag-heart me-2"></i>Comprar
+                                </button>
+                                <button type="button" id="btnChoosePrestamo"
+                                    class="btn btn-outline-coffee btn-lg px-4 flex-grow-1 flex-sm-grow-0"
+                                    onclick="chooseAcquisitionMode('Préstamo')">
+                                    <i class="bi bi-journal-bookmark me-2"></i>Préstamo
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- PASO 2: Opciones Retirar en tienda o Domicilio -->
+                        <div id="stepDeliveryContainer" class="d-none">
+                            <div class="p-4 rounded-4 mb-4"
+                                style="background-color: var(--bg-sand); border: 1px solid var(--pastel-mocha);">
+                                <h5 class="fw-bold mb-3">
+                                    2. Elige modalidad de entrega para <span id="acqModeLabel"
+                                        class="text-decoration-underline">Comprar</span>
+                                </h5>
+
+                                <div class="row g-3 mb-4">
+                                    <!-- Opción A: Retirar en tienda -->
+                                    <div class="col-md-6">
+                                        <div class="pickup-option-card h-100" id="optionCardTienda"
+                                            onclick="chooseDeliveryMethod('Retirar en tienda')">
+                                            <div class="d-flex align-items-center gap-2 mb-2">
+                                                <i class="bi bi-shop fs-4" style="color: var(--coffee-light);"></i>
+                                                <h6 class="fw-bold mb-0">Retirar en tienda</h6>
+                                            </div>
+                                            <p class="small text-muted mb-0">
+                                                Sede Guayabal: <strong>Cl. 16 #55-129, Medellín</strong>. Listo para
+                                                recoger en 2 horas sin costo adicional.
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Opción B: Domicilio -->
+                                    <div class="col-md-6">
+                                        <div class="pickup-option-card h-100" id="optionCardDomicilio"
+                                            onclick="chooseDeliveryMethod('Domicilio')">
+                                            <div class="d-flex align-items-center gap-2 mb-2">
+                                                <i class="bi bi-truck fs-4" style="color: var(--coffee-light);"></i>
+                                                <h6 class="fw-bold mb-0">Domicilio</h6>
+                                            </div>
+                                            <p class="small text-muted mb-0">
+                                                Entrega ecológica a domicilio en Medellín y Área Metropolitana en 24 a
+                                                48 horas hábiles.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- PASO 3: Formulario con Validación Obligatoria de Usuario y Contraseña -->
+                                <form id="acquisitionOrderForm" class="d-none"
+                                    onsubmit="confirmAcquisitionRequest(event)">
+                                    <!-- Dirección solo si es Domicilio -->
+                                    <div id="domicilioAddressBlock" class="p-3 rounded-3 mb-4 d-none"
+                                        style="background-color: #FFFFFF; border: 1px solid var(--pastel-latte);">
+                                        <h6 class="fw-bold mb-2"><i class="bi bi-geo-alt me-1"
+                                                style="color: var(--coffee-light);"></i>Dirección de entrega en Medellín
+                                        </h6>
+                                        <div class="row g-3">
+                                            <div class="col-md-8">
+                                                <label for="orderAddressInput"
+                                                    class="form-label small fw-bold">Dirección y barrio *</label>
+                                                <input type="text" id="orderAddressInput" class="form-control rounded-3"
+                                                    placeholder="Ej. Cra 43A # 14-20, Apto 501, El Poblado">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="orderZoneInput" class="form-label small fw-bold">Sector
+                                                    *</label>
+                                                <select id="orderZoneInput" class="form-select rounded-3">
+                                                    <option value="Medellín - Guayabal">Medellín - Guayabal</option>
+                                                    <option value="Medellín - Laureles">Medellín - Laureles</option>
+                                                    <option value="Medellín - El Poblado">Medellín - El Poblado</option>
+                                                    <option value="Medellín - Belén">Medellín - Belén</option>
+                                                    <option value="Envigado / Sabaneta">Envigado / Sabaneta</option>
+                                                </select>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Bloque Obligatorio de Usuario y Contraseña -->
+                                    <div class="p-3 p-md-4 rounded-3 mb-4"
+                                        style="background-color: #FFFFFF; border: 1.5px solid var(--coffee-light);">
+                                        <div
+                                            class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                                            <h6 class="fw-bold mb-0">
+                                                <i class="bi bi-shield-lock-fill me-1"
+                                                    style="color: var(--coffee-light);"></i>3. Validación de Lector
+                                                (Usuario y Contraseña)
+                                            </h6>
+                                            <span class="badge rounded-pill"
+                                                style="background-color: var(--pastel-peach); color: var(--coffee-dark);">Obligatorio</span>
+                                        </div>
+
+                                        <!-- Si no tiene sesión activa -->
+                                        <div id="orderGuestAuthFields">
+                                            <p class="small text-muted mb-3">
+                                                Ingresa tu <strong>Usuario</strong> y <strong>Contraseña</strong> para
+                                                continuar con <span id="deliveryMethodInlineText" class="fw-bold">tu
+                                                    entrega</span>. ¿No tienes cuenta?
+                                                <a href="#" class="fw-bold text-decoration-underline"
+                                                    style="color: var(--coffee-medium);"
+                                                    onclick="openAuthModal('register'); return false;">Regístrate
+                                                    aquí</a>.
+                                            </p>
+                                            <div class="row g-3">
+                                                <div class="col-md-6">
+                                                    <label for="orderUsernameInput"
+                                                        class="form-label small fw-bold">Usuario *</label>
+                                                    <input type="text" id="orderUsernameInput"
+                                                        class="form-control rounded-3" placeholder="Ej. lector_calma">
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label for="orderPasswordInput"
+                                                        class="form-label small fw-bold">Contraseña *</label>
+                                                    <input type="password" id="orderPasswordInput"
+                                                        class="form-control rounded-3" placeholder="••••••••">
+                                                </div>
+                                            </div>
+                                            <div id="orderAuthErrorAlert"
+                                                class="alert alert-danger py-2 px-3 small mt-3 mb-0 d-none rounded-3">
+                                            </div>
+                                            <div class="small text-muted mt-2">
+                                                <i class="bi bi-info-circle me-1"></i>Usuario demo:
+                                                <code>lector_calma</code> | Contraseña: <code>calma123</code>
+                                            </div>
+                                        </div>
+
+                                        <!-- Si ya inició sesión previamente -->
+                                        <div id="orderLoggedAuthSummary" class="d-none">
+                                            <div class="p-3 rounded-3 d-flex justify-content-between align-items-center flex-wrap gap-2"
+                                                style="background-color: var(--pastel-sage);">
+                                                <div class="small">
+                                                    <i class="bi bi-person-check-fill text-success me-1"></i>
+                                                    Sesión verificada: <strong
+                                                        id="orderVerifiedUserText">lector_calma</strong>
+                                                </div>
+                                                <button type="button" class="btn btn-sm btn-outline-coffee py-0 px-2"
+                                                    onclick="logoutUser()">Usar otra cuenta</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-coffee btn-lg w-100">
+                                        <i class="bi bi-check2-circle me-2"></i>Confirmar solicitud
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Comprobante de Confirmación -->
+                        <div id="acquisitionReceiptBox" class="p-4 rounded-4 d-none"
+                            style="background-color: var(--pastel-sage); border: 1.5px solid #B7CEB7;">
+                            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
+                                <h4 class="fw-bold mb-0"><i
+                                        class="bi bi-check-circle-fill text-success me-2"></i>¡Solicitud Confirmada!
+                                </h4>
+                                <span class="badge rounded-pill bg-white text-dark px-3 py-2 border"
+                                    id="receiptOrderCode">#CL-0000</span>
+                            </div>
+                            <p class="mb-3" id="receiptSummaryDetails"></p>
+                            <button type="button" class="btn btn-coffee px-4" onclick="showCatalogView()">Seguir
+                                explorando libros</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===================================================================== -->
+    <!-- FOOTER DE CONTACTO                                                    -->
+    <!-- ===================================================================== -->
+    <footer id="contacto" class="footer-calma py-5">
+        <div class="container">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <i class="bi bi-book-half fs-4" style="color: var(--coffee-light);"></i>
+                        <h4 class="fw-bold mb-0">Biblioteca Calma &amp; Letras</h4>
+                    </div>
+                    <p class="text-muted mb-2">
+                        Un espacio pensado para la lectura pausada, el préstamo literario y los encuentros alrededor de una buena taza de café.
+                    </p>
+                    <p class="mb-0 fw-semibold">
+                        <i class="bi bi-geo-alt-fill me-1" style="color: var(--coffee-light);"></i>
+                        Dirección: Cl. 16 #55-129, Guayabal, Medellín, Guayabal, Medellín, Antioquia
+                    </p>
+                </div>
+
+                <div class="col-lg-6 text-lg-end">
+                    <p class="small text-muted mb-3">Horario: Lunes a Sábado de 9:00 a.m. a 7:00 p.m.</p>
+                    <div class="d-flex flex-wrap justify-content-lg-end gap-3">
+                        <a href="https://wa.me/573001234567?text=Hola%20Biblioteca%20Calma%20%26%20Letras,%20quisiera%20más%20información" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp px-4 py-2 d-inline-flex align-items-center gap-2">
+                            <i class="bi bi-whatsapp fs-5"></i> WhatsApp
+                        </a>
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="btn btn-instagram px-4 py-2 d-inline-flex align-items-center gap-2">
+                            <i class="bi bi-instagram fs-5"></i> Instagram
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: var(--pastel-mocha);">
+            <div class="text-center small text-muted">
+                © 2026 Biblioteca Calma &amp; Letras • Medellín, Antioquia. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL DE LOGIN Y REGISTRO                                             -->
+    <!-- ===================================================================== -->
+    <div class="modal fade" id="authUserModal" tabindex="-1" aria-labelledby="authUserModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0" style="background-color: var(--bg-cream);">
+                <div class="modal-header border-bottom" style="border-color: var(--pastel-latte);">
+                    <h5 class="modal-title fw-bold" id="authUserModalTitle">
+                        <i class="bi bi-person-circle me-2" style="color: var(--coffee-light);"></i>Acceso de Lectores
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <!-- Pestañas Login / Registrarse -->
+                    <div class="d-flex gap-2 p-1 rounded-pill mb-4" style="background-color: var(--bg-sand);">
+                        <button type="button" id="authTabLoginBtn" class="btn rounded-pill flex-fill fw-bold" onclick="switchAuthModalTab('login')">Iniciar Sesión</button>
+                        <button type="button" id="authTabRegisterBtn" class="btn rounded-pill flex-fill fw-bold" onclick="switchAuthModalTab('register')">Registrarse</button>
+                    </div>
+
+                    <!-- Formulario Login -->
+                    <form id="modalLoginForm" onsubmit="submitModalLogin(event)">
+                        <div class="mb-3">
+                            <label for="loginUsernameField" class="form-label small fw-bold">Usuario *</label>
+                            <input type="text" id="loginUsernameField" class="form-control rounded-3" required placeholder="Ej. lector_calma">
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPasswordField" class="form-label small fw-bold">Contraseña *</label>
+                            <input type="password" id="loginPasswordField" class="form-control rounded-3" required placeholder="••••••••">
+                        </div>
+                        <div id="modalLoginError" class="alert alert-danger py-2 small d-none rounded-3"></div>
+                        <div class="p-2 rounded-3 mb-3 small" style="background-color: var(--bg-sand); color: var(--text-muted);">
+                            <i class="bi bi-key me-1"></i>Demo preconfigurado: Usuario <strong>lector_calma</strong> • Contraseña <strong>calma123</strong>
+                        </div>
+                        <button type="submit" class="btn btn-coffee w-100 py-2">Entrar a mi cuenta</button>
+                    </form>
+
+                    <!-- Formulario Registrarse -->
+                    <form id="modalRegisterForm" class="d-none" onsubmit="submitModalRegister(event)">
+                        <div class="mb-3">
+                            <label for="regNameField" class="form-label small fw-bold">Nombre completo *</label>
+                            <input type="text" id="regNameField" class="form-control rounded-3" required placeholder="Ej. Sofía Arango">
+                        </div>
+                        <div class="mb-3">
+                            <label for="regUserField" class="form-label small fw-bold">Usuario *</label>
+                            <input type="text" id="regUserField" class="form-control rounded-3" required placeholder="Ej. sofia_lectora">
+                        </div>
+                        <div class="mb-3">
+                            <label for="regPassField" class="form-label small fw-bold">Contraseña *</label>
+                            <input type="password" id="regPassField" class="form-control rounded-3" required minlength="4" placeholder="Mínimo 4 caracteres">
+                        </div>
+                        <div id="modalRegisterError" class="alert alert-danger py-2 small d-none rounded-3"></div>
+                        <button type="submit" class="btn btn-coffee w-100 py-2">Crear cuenta e iniciar sesión</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL RESERVA CAFÉ Y LECTURA ($10.000 COP)                            -->
+    <!-- ===================================================================== -->
+    <div class="modal fade" id="cafeBookingModal" tabindex="-1" aria-labelledby="cafeBookingModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content rounded-4 border-0" style="background-color: var(--bg-cream);">
+                <div class="modal-header border-bottom" style="border-color: var(--pastel-latte);">
+                    <h5 class="modal-title fw-bold" id="cafeBookingModalTitle">
+                        <i class="bi bi-cup-hot me-2" style="color: var(--coffee-light);"></i>Reserva: Café y Lectura
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="cafeReservationForm" onsubmit="confirmCafeBooking(event)">
+                        <div class="p-3 rounded-3 mb-3" style="background-color: var(--pastel-peach);">
+                            <div class="fw-bold">Valor de entrada: $10.000 COP</div>
+                            <small>Incluye acceso a la tertulia literaria del sábado y una bebida caliente.</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Bebida de cortesía preferida</label>
+                            <select id="cafeDrinkChoice" class="form-select rounded-3">
+                                <option value="Café filtrado de origen">Café filtrado de origen</option>
+                                <option value="Latte suave con canela">Latte suave con canela</option>
+                                <option value="Infusión de manzanilla y lavanda">Infusión de manzanilla y lavanda</option>
+                                <option value="Chocolate artesanal">Chocolate artesanal</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-bold">Número de cupos</label>
+                            <select id="cafeSeatsChoice" class="form-select rounded-3">
+                                <option value="1">1 cupo ($10.000 COP)</option>
+                                <option value="2">2 cupos ($20.000 COP)</option>
+                                <option value="3">3 cupos ($30.000 COP)</option>
+                            </select>
+                        </div>
+                        <div id="cafeBookingSuccess" class="alert alert-success small d-none rounded-3"></div>
+                        <button type="submit" id="cafeSubmitBtn" class="btn btn-coffee w-100 py-2">Confirmar asistencia</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- BOTÓN FLOTANTE LATERAL Y CHAT DE MINERVA IA                           -->
+    <!-- ===================================================================== -->
+    <button type="button" id="minervaFloatingTab" class="minerva-side-tab" onclick="toggleMinervaChat(true)" aria-label="Abrir chat con Minerva IA">
+        <i class="bi bi-chat-heart-fill fs-5"></i>
+        <span class="minerva-side-label">Minerva</span>
+    </button>
+
+    <aside id="minervaChatPanel" class="minerva-chat-panel d-none" aria-label="Chat Minerva IA">
+        <div class="minerva-chat-header d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-2">
+                <div class="rounded-circle d-flex align-items-center justify-content-center" style="width: 36px; height: 36px; background-color: rgba(255,255,255,0.2);">
+                    <i class="bi bi-stars fs-5"></i>
+                </div>
+                <div>
+                    <h6 class="mb-0 fw-bold text-white">Minerva • Asistente IA</h6>
+                    <!-- !ZoNa Chat! Marca de chat solicitada -->
+                    <small style="color: var(--pastel-latte); font-size: 0.72rem;">!ZoNa Chat! • Inteligencia Artificial Literaria</small>
+                </div>
+            </div>
+            <button type="button" class="btn btn-sm text-white border-0 fs-5 p-1" onclick="toggleMinervaChat(false)" aria-label="Cerrar chat Minerva">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <!-- Aviso transparente obligatorio -->
+        <div class="minerva-disclaimer">
+            <strong><i class="bi bi-info-circle-fill me-1"></i>Aviso de Transparencia:</strong> Hola, soy <strong>Minerva</strong>, una <strong>Inteligencia Artificial (IA)</strong> y <strong>NO estás hablando con una persona real</strong>. <strong>NO te pediré datos personales</strong>; solo atiendo solicitudes de esta página y nuestros libros (comparativas, puntuaciones y búsquedas personalizadas según tu interés).
+        </div>
+
+        <!-- Historial de mensajes -->
+        <div id="minervaMessagesBox" class="minerva-messages-area">
+            <div class="chat-bubble-bot">
+                ¡Bienvenido a <strong>Biblioteca Calma &amp; Letras</strong>! Soy <strong>Minerva</strong>, una <strong>Inteligencia Artificial</strong> (no soy una persona real).<br><br>
+                Por tu privacidad, <strong>nunca te pediré datos personales</strong>. Estoy aquí para ayudarte con solicitudes de esta página y nuestro catálogo de 32 libros:
+                <ul class="mb-1 ps-3 mt-1">
+                    <li>Consultar las <strong>mejores puntuaciones</strong>.</li>
+                    <li>Hacer <strong>comparativas</strong> entre libros.</li>
+                    <li>Realizar <strong>búsquedas personalizadas</strong> según tus intereses.</li>
+                </ul>
+                ¿Qué libro o tema te gustaría explorar hoy?
+            </div>
+        </div>
+
+        <!-- Botones de sugerencia rápida -->
+        <div class="minerva-quick-actions">
+            <button type="button" class="minerva-chip" onclick="sendQuickMinervaQuery('Mejores puntuados')">⭐ Mejores puntuados</button>
+            <button type="button" class="minerva-chip" onclick="sendQuickMinervaQuery('Comparar libros')">⚖️ Comparar libros</button>
+            <button type="button" class="minerva-chip" onclick="sendQuickMinervaQuery('Buscar por interés: calma y naturaleza')">🌿 Buscar por interés</button>
+        </div>
+
+        <!-- Caja de entrada -->
+        <form class="p-2 bg-white border-top d-flex gap-2" style="border-color: var(--pastel-latte) !important;" onsubmit="handleMinervaSubmit(event)">
+            <input type="text" id="minervaUserInput" class="form-control form-control-sm rounded-pill px-3" placeholder="Escribe tu consulta literaria..." autocomplete="off">
+            <button type="submit" class="btn btn-coffee btn-sm px-3" aria-label="Enviar mensaje a Minerva">
+                <i class="bi bi-send-fill"></i>
+            </button>
+        </form>
+    </aside>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+        <script src="script.js"></script>
+</body>
+</html>

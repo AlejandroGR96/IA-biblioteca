@@ -1,0 +1,271 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Biblioteca Calma & Letras design system: cream + coffee pastel palette ported
+ * from the original page. All colors are oklch tokens.
+ */
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand palette */
+  --color-cream: var(--cream);
+  --color-sand: var(--sand);
+  --color-latte: var(--latte);
+  --color-mocha: var(--mocha);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-sage-strong: var(--sage-strong);
+  --color-peach: var(--peach);
+  --color-coffee: var(--coffee);
+  --color-coffee-medium: var(--coffee-medium);
+  --color-coffee-dark: var(--coffee-dark);
+  --color-coffee-darkest: var(--coffee-darkest);
+  --color-ink: var(--ink);
+  --color-star: var(--star);
+  --color-success: var(--success);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-hover);
+  --color-on-dark: var(--on-dark);
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --cream: oklch(0.989 0.006 84.6);
+  --sand: oklch(0.954 0.014 78.3);
+  --latte: oklch(0.914 0.022 65.3);
+  --mocha: oklch(0.86 0.046 67.2);
+  --sage: oklch(0.93 0.012 145.5);
+  --sage-deep: oklch(0.913 0.015 145.4);
+  --sage-strong: oklch(0.828 0.04 145.2);
+  --peach: oklch(0.925 0.028 46.1);
+  --coffee: oklch(0.641 0.061 59.5);
+  --coffee-medium: oklch(0.489 0.07 54.1);
+  --coffee-dark: oklch(0.416 0.037 57);
+  --coffee-darkest: oklch(0.357 0.033 57.2);
+  --ink: oklch(0.315 0.028 55.2);
+  --star: oklch(0.844 0.172 84.9);
+  --success: oklch(0.55 0.13 150);
+  --whatsapp: oklch(0.761 0.201 149.7);
+  --whatsapp-hover: oklch(0.703 0.187 149.8);
+  --on-dark: oklch(0.989 0.006 84.6);
+
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: var(--cream);
+  --popover-foreground: var(--ink);
+  --primary: var(--coffee);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: var(--sand);
+  --secondary-foreground: var(--coffee-dark);
+  --muted: var(--sand);
+  --muted-foreground: oklch(0.504 0.032 56.3);
+  --accent: var(--latte);
+  --accent-foreground: var(--coffee-dark);
+  --destructive: oklch(0.56 0.18 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border: var(--latte);
+  --input: var(--mocha);
+  --ring: var(--coffee);
+  --chart-1: var(--coffee);
+  --chart-2: var(--sage-strong);
+  --chart-3: var(--mocha);
+  --chart-4: var(--peach);
+  --chart-5: var(--coffee-dark);
+  --sidebar: var(--sand);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--coffee);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: var(--latte);
+  --sidebar-accent-foreground: var(--coffee-dark);
+  --sidebar-border: var(--latte);
+  --sidebar-ring: var(--coffee);
+
+  --gradient-hero: linear-gradient(135deg, var(--sand) 0%, var(--cream) 55%, var(--latte) 100%);
+  --gradient-coffee: linear-gradient(135deg, var(--coffee-dark) 0%, var(--coffee) 100%);
+  --gradient-coffee-hover: linear-gradient(135deg, var(--coffee-darkest) 0%, var(--coffee-medium) 100%);
+  --gradient-instagram: linear-gradient(
+    45deg,
+    oklch(0.747 0.153 62.2) 0%,
+    oklch(0.66 0.18 40) 25%,
+    oklch(0.581 0.212 19.8) 50%,
+    oklch(0.56 0.21 0) 75%,
+    oklch(0.537 0.215 345.7) 100%
+  );
+  --gradient-cafe-overlay: linear-gradient(
+    120deg,
+    oklch(0.315 0.028 55.2 / 0.86) 0%,
+    oklch(0.416 0.037 57 / 0.76) 55%,
+    oklch(0.641 0.061 59.5 / 0.72) 100%
+  );
+
+  --shadow-soft: 0 3px 10px oklch(0.416 0.037 57 / 0.06);
+  --shadow-lift: 0 14px 30px oklch(0.416 0.037 57 / 0.12);
+  --shadow-panel: 0 18px 45px oklch(0.315 0.028 55.2 / 0.25);
+  --shadow-glass: 0 20px 45px oklch(0 0 0 / 0.22);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-serif);
+    color: var(--color-coffee-dark);
+  }
+}
+
+@utility bg-hero-calma {
+  background-image: var(--gradient-hero);
+}
+
+@utility bg-coffee-gradient {
+  background-image: var(--gradient-coffee);
+}
+
+@utility bg-coffee-gradient-hover {
+  background-image: var(--gradient-coffee-hover);
+}
+
+@utility bg-instagram {
+  background-image: var(--gradient-instagram);
+}
+
+@utility bg-cafe-lectura {
+  background-image:
+    var(--gradient-cafe-overlay),
+    url("https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=1600&q=80");
+  background-size: cover;
+  background-position: center;
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-lift {
+  box-shadow: var(--shadow-lift);
+}
+
+@utility shadow-panel {
+  box-shadow: var(--shadow-panel);
+}
+
+@utility shadow-glass {
+  box-shadow: var(--shadow-glass);
+}
+
+@utility font-serif-display {
+  font-family: var(--font-serif);
+}
+
+@utility writing-vertical {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+@layer components {
+  /* Illustrated pastel book cover with inner frame and spine line */
+  .book-cover {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .book-cover::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid oklch(0.416 0.037 57 / 0.18);
+    border-radius: 0.75rem;
+    pointer-events: none;
+  }
+
+  .book-cover-lg::before {
+    inset: 14px;
+    border-width: 1.5px;
+    border-color: oklch(0.416 0.037 57 / 0.22);
+    border-radius: 0.9rem;
+  }
+
+  .book-spine {
+    position: absolute;
+    left: 14px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: oklch(0.416 0.037 57 / 0.12);
+  }
+}
